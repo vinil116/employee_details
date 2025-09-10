@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard</title>
+  <style>
+    /* Navbar Styling */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #80883f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+            box-shadow: 0px 10px 30px rgba(239, 236, 236, 0.1);
+
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .logout-btn {
+      padding: 8px 16px;
+      background: #EF4444;
+      color: #fff;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover {
+      background: #DC2626;
+    }
+    .navbar-right ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar-right ul li {
+      margin-left: 25px;
+    }
+    .navbar-right ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    .navbar-right ul li a:hover {
+      color: #60A5FA;
+    }
+
+    /* Page Styling */
+    body {
+      background-image: url('https://tse4.mm.bing.net/th/id/OIP.C4yEUq2tPmLDROuTo9XkcQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3');
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #434242;
+      box-shadow: 0px 10px 30px rgba(239, 236, 236, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .form h2 {
+      text-align: center;
+      color: #e9ecf4;
+    }
+    .input_container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input_label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ccd344;
+    }
+    .input_field {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #cad37a;
+      background: #f9f9fa;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .input_field:focus {
+      border: 1px solid #4F46E5;
+      background: #fff;
+    }
+    .btn {
+      height: 45px;
+      background: #89a040;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #060606;
+    }
+
+    /* Search Section */
+    .search-section h2 {
+      text-align: center;
+      color: #f4f5f7;
+      margin-bottom: 15px;
+    }
+    .employee-details {
+      margin-top: 20px;
+      padding: 15px;
+      background: #F3F4F6;
+      border-radius: 8px;
+      display: none;
+    }
+    .employee-details h3 {
+      margin: 0 0 10px 0;
+      color: #111827;
+    }
+    .employee-details p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+    .btn1
+    {
+    height: 45px;
+      background: #89a040;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.3s;
+      margin-left: 150px;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <h1>Company XYZ</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="navbar-right">
+      <ul>
+        <li><a href="#">Home</a></li>
+        
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Employee Form -->
+    <div class="card">
+      <form class="form" onsubmit="addEmployee(event)">
+        <h2>Add Employee</h2>
+
+        <div class="input_container">
+          <label class="input_label">Employee ID</label>
+          <input id="emp_id" class="input_field" type="text" required>
+        </div>
+
+        <div class="input_container">
+          <label class="input_label">Employee Name</label>
+          <input id="emp_name" class="input_field" type="text" required>
+        </div>
+
+        <div class="input_container">
+          <label class="input_label">Designation</label>
+          <input id="emp_designation" class="input_field" type="text">
+        </div>
+
+        <div class="input_container">
+          <label class="input_label">Salary</label>
+          <input id="emp_salary" class="input_field" type="number">
+        </div>
+
+        <div class="input_container">
+          <label class="input_label">Experience (years)</label>
+          <input id="emp_experience" class="input_field" type="number">
+        </div>
+
+        <div class="input_container">
+          <label class="input_label">Address</label>
+          <input id="emp_address" class="input_field" type="text">
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+
+    <!-- Search Employee Section -->
+    <div class="card search-section">
+      <h2>Search Employee by ID</h2>
+      <div class="input_container">
+        <label class="input_label">Enter Employee ID</label>
+        <input id="search_id" class="input_field" type="text" placeholder="id">
+      </div><br>
+      <button class="btn1"  style="text-align: center;" onclick="searchEmployee()">Search</button>
+
+      <div id="employee_details" class="employee-details"></div>
+    </div>
+  </div>
+
+  <script>
+    // Store Employee Data in localStorage
+    function addEmployee(){
+      //obj
+      const employee={
+      id:emp_id.value,
+      Name:emp_name.value,
+      address:emp_address.value,
+      designation:emp_address.value,
+      experience:emp_address.value,
+      salary:emp_salary.value
+      }
+      if(employee.id==""||employee.Name==""||employee.address==""||employee.designation==""||employee.experience==""||employee.salary==""){
+        alert("please fill all the details");
+      }
+      else{
+        if(employee.id in localStorage){
+          alert("employee id already exists");
+
+        }
+        else{
+          localStorage.setItem(employee.id,JSON.stringify(employee))
+          alert("employee added successfully")
+        }
+      }
+    }
+    function searchEmployee(){
+      let searchEmployee=search_id.value
+      console.log(searchEmployee);
+      if(searchEmployee in localStorage){
+        let details=JSON.parse(localStorage.getItem(searchEmployee))
+        console.log(details);
+employee_details.style.display="block"
+       employee_details.innerHTML=`<h3>Employee Found:</h3>
+          <p><b>ID:</b> ${details.id}</p>
+          <p><b>Name:</b> ${details.Name}</p>
+          <p><b>Designation:</b> ${details.designation}</p>
+          <p><b>Salary:</b> ${details.salary}</p>
+          <p><b>Experience:</b> ${details.experience} years</p>
+          <p><b>Address:</b> ${details.address}</p>`
+      }
+      else{
+alert("not found")
+          }
+          
+
+      }
+    
+  </script>
+</body>
+</html>
+
+

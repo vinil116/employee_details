@@ -1,0 +1,186 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-card {
+      max-width: 400px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin: 50px auto;
+    }
+
+    .title {
+      font-size: 28px;
+      color: royalblue;
+      font-weight: 600;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .title::before, .title::after {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      left: -25px;
+      background-color: royalblue;
+    }
+
+    .title::after {
+      animation: pulse 1s linear infinite;
+    }
+
+    .message {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form label {
+      position: relative;
+      width: 100%;
+    }
+
+    .form .input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .form label span {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      color: #999;
+      font-size: 0.9em;
+      transition: 0.3s;
+      pointer-events: none;
+    }
+
+    .form .input:focus + span,
+    .form .input:valid + span {
+      top: -6px;
+      left: 10px;
+      font-size: 0.75em;
+      font-weight: 600;
+      color: green;
+      background: #fff;
+      padding: 0 5px;
+    }
+
+    .submit {
+      border: none;
+      background: royalblue;
+      color: #fff;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+
+    .submit:hover {
+      background: rgb(56, 90, 194);
+    }
+
+    .signin {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .signin a {
+      color: royalblue;
+      text-decoration: none;
+    }
+
+    .signin a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(0.9); opacity: 1; }
+      to   { transform: scale(1.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-card">
+    <form class="form" onsubmit="register(event)">
+      <p class="title">Register</p>
+      <p class="message">Signup now and get full access to our app.</p>
+
+      <div class="d-flex gap-2">
+        <label>
+          <input id="first_name" type="text" class="input" required>
+          <span>Firstname</span>
+        </label>
+        <label>
+          <input id="last_name" type="text" class="input" required>
+          <span>Lastname</span>
+        </label>
+      </div>
+
+      <label>
+        <input id="email_details" type="email" class="input" required>
+        <span>Email</span>
+      </label>
+
+      <label>
+        <input id="passwords" type="password" class="input" required>
+        <span>Password</span>
+      </label>
+
+      <button type="submit" class="submit">Submit</button>
+      <p class="signin">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+
+  <script>
+    function register(event) {
+      event.preventDefault(); // prevent page reload
+
+      let user_details = {
+        firstName: document.getElementById("first_name").value.trim(),
+        lastName: document.getElementById("last_name").value.trim(),
+        emailDetails: document.getElementById("email_details").value.trim(),
+        password: document.getElementById("passwords").value.trim(),
+      };
+
+      if (!user_details.firstName || !user_details.lastName || !user_details.emailDetails || !user_details.password) {
+        alert("Please fill all the details");
+        return;
+      }
+
+      // Save to localStorage
+      localStorage.setItem("userdata", JSON.stringify(user_details));
+
+      alert("Registration successful!");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
+

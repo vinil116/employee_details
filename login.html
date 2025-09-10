@@ -1,0 +1,254 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .form {
+  background-color: #fff;
+  display: block;
+  padding: 50px;
+  max-width: 350px;
+  border-radius: 0.5rem;
+  box-shadow: 0 15px 20px -3px rgba(127, 58, 58, 0.1), 0 6px 8px -2px rgba(0, 0, 0, 0.05);
+  align-items: center;
+  justify-content: space-evenly;
+  margin-left: 400px;
+}
+
+.form-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: #000;
+}
+
+.input-container {
+  position: relative;
+}
+
+.input-container input, .form button {
+  outline: none;
+  border: 1px solid #e5e7eb;
+  margin: 8px 0;
+}
+
+.input-container input {
+  background-color: #fff;
+  padding: 1rem;
+  padding-right: 3rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  width: 300px;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.submit {
+  display: block;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  background-color: #4F46E5;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  width: 100%;
+  border-radius: 0.5rem;
+  text-transform: uppercase;
+}
+
+.signup-link {
+  color: #6B7280;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.signup-link a {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+    <form class="form">
+       <p class="form-title">Sign in to your account</p>
+        <div class="input-container">
+          <input id="email_details" type="email" placeholder="Enter email">
+          <span>
+          </span>
+      </div>
+      <div class="input-container">
+          <input id="passwords" type="password" placeholder="Enter password">
+        </div>
+         <button onclick="login()" type="submit" class="submit">
+        login
+      </button>
+
+      <p class="signup-link">
+        No account?
+        <a href="">sign in</a>
+      </p>
+   </form>
+<script>
+    function login(){
+        let email=email_details.value
+        let password=passwords.value
+        console.log(email,password);
+        if(email==""||password==""){
+            alert("please fill all the forms")
+        }
+        else{
+            let storedata=JSON.parse(localStorage.getItem("userdata"))
+            console.log(storedata);
+            //check if the user is present in 1
+            if(storedata.email===email){
+                //chaeck password
+                if(storedata.password===password){
+                    alert("login success");
+                }
+                else{
+                    alert("incorrect password")
+                }
+            } 
+            else{
+                alert("invalid password")
+
+                }
+            }
+        }
+    
+
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body {
+      background: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .form {
+      background-color: #fff;
+      padding: 40px;
+      max-width: 350px;
+      margin: 80px auto;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      color: #000;
+      margin-bottom: 20px;
+    }
+
+    .input-container input {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .submit {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #4F46E5;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.5rem;
+      text-transform: uppercase;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .submit:hover {
+      background-color: #3730a3;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .signup-link a {
+      color: #4F46E5;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <form class="form" onsubmit="login(event)">
+    <p class="form-title">Sign in to your account</p>
+
+    <div class="input-container">
+      <input id="email_details" type="email" placeholder="Enter email" required>
+    </div>
+
+    <div class="input-container">
+      <input id="passwords" type="password" placeholder="Enter password" required>
+    </div>
+
+    <button type="submit" class="submit">Login</button>
+
+    <p class="signup-link">
+      No account?
+      <a href="register.html">Register</a>
+    </p>
+  </form>
+
+  <script>
+    function login(event) {
+      event.preventDefault();
+
+      let email = document.getElementById("email_details").value.trim();
+      let password = document.getElementById("passwords").value.trim();
+
+      if (email === "" || password === "") {
+        alert("Please fill all the fields");
+        return;
+      }
+
+      let storedata = JSON.parse(localStorage.getItem("userdata"));
+
+      if (!storedata) {
+        alert("No user found. Please register first.");
+        return;
+      }
+
+      if (storedata.emailDetails === email) {
+        if (storedata.password === password) {
+          alert("Login success ");
+          // redirect after login
+          window.location.href = "welcome.html";
+        } else {
+          alert("Incorrect password ");
+        }
+      } else {
+        alert("Invalid email ");
+      }
+    }
+  </script>
+</body>
+</html>
